@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vatiles Clinic — Modern Healthcare</title>
+<meta name="description" content="Demo: Medical Clinic website — built by Adam El Bahlouli. A professional clinic website with services, doctor profiles, appointment booking, and trust-building sections."/>
+<meta name="author" content="Adam El Bahlouli"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --white:#FFFFFF;
+    --black:#0F1117;
+    --gray-50:#F9FAFB;
+    --gray-100:#F3F4F6;
+    --gray-200:#E5E7EB;
+    --gray-400:#9CA3AF;
+    --gray-600:#4B5563;
+    --accent:#0EA5E9;
+    --accent-light:#E0F2FE;
+    --accent-dark:#0284C7;
+    --font-display:'DM Serif Display',serif;
+    --font-body:'Inter',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--white);color:var(--black);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--gray-200)}
+  .logo{display:flex;align-items:center;gap:.6rem}
+  .logo-mark{width:34px;height:34px;background:var(--accent);display:flex;align-items:center;justify-content:center;border-radius:8px}
+  .logo-mark svg{width:18px;height:18px;fill:none;stroke:white;stroke-width:2.5}
+  .logo-name{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+  .logo-name span{color:var(--accent)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-size:.84rem;font-weight:500;color:var(--gray-600);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{background:var(--accent);color:var(--white);font-size:.82rem;font-weight:600;padding:.6rem 1.4rem;border-radius:6px;text-decoration:none;transition:background .2s}
+  .nav-cta:hover{background:var(--accent-dark)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .hamburger span{width:22px;height:2px;background:var(--black)}
+
+  /* HERO */
+  .hero{padding-top:70px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding-left:5%;padding-right:0;overflow:hidden}
+  .hero-text{padding:4rem 0}
+  .hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent-light);color:var(--accent-dark);font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:.4rem .9rem;border-radius:100px;margin-bottom:2rem}
+  .hero-tag::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  .hero-title{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.1;margin-bottom:1.5rem}
+  .hero-title em{font-style:italic;color:var(--accent)}
+  .hero-subtitle{font-size:1.05rem;color:var(--gray-600);line-height:1.8;margin-bottom:2.5rem;max-width:460px}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:var(--white);font-size:.88rem;font-weight:600;padding:.85rem 2rem;border-radius:6px;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-secondary{background:var(--white);color:var(--black);font-size:.88rem;font-weight:600;padding:.85rem 2rem;border-radius:6px;text-decoration:none;border:1.5px solid var(--gray-200);transition:all .2s}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-trust{display:flex;align-items:center;gap:1.5rem;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--gray-200)}
+  .trust-avatars{display:flex}
+  .trust-avatars img{width:38px;height:38px;border-radius:50%;border:2px solid var(--white);margin-left:-10px;object-fit:cover}
+  .trust-avatars img:first-child{margin-left:0}
+  .trust-text strong{display:block;font-size:.9rem}
+  .trust-text span{font-size:.78rem;color:var(--gray-400)}
+  .hero-image{height:100%;min-height:600px;position:relative}
+  .hero-image img{width:100%;height:100%;object-fit:cover;object-position:center top}
+  .hero-card{position:absolute;bottom:2.5rem;left:-2rem;background:var(--white);padding:1.2rem 1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.12);border-radius:12px;display:flex;align-items:center;gap:1rem;width:220px}
+  .card-icon{width:44px;height:44px;background:var(--accent-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+  .card-text strong{font-size:.88rem;font-weight:700;display:block}
+  .card-text span{font-size:.75rem;color:var(--gray-400)}
+
+  /* SECTION COMMON */
+  section{padding:6rem 5%}
+  .section-tag{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+  .section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.2;margin-bottom:1.2rem}
+  .section-body{font-size:.97rem;color:var(--gray-600);line-height:1.8}
+
+  /* SERVICES */
+  .services{background:var(--gray-50)}
+  .services-header{text-align:center;max-width:540px;margin:0 auto 4rem}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem}
+  .service-card{background:var(--white);padding:2rem;border-radius:12px;border:1.5px solid var(--gray-200);transition:all .25s;position:relative;overflow:hidden}
+  .service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+  .service-card:hover{border-color:var(--accent-light);box-shadow:0 12px 40px rgba(14,165,233,.1);transform:translateY(-4px)}
+  .service-card:hover::after{transform:scaleX(1)}
+  .service-icon{font-size:1.6rem;margin-bottom:1.2rem}
+  .service-card h4{font-size:1rem;font-weight:700;margin-bottom:.6rem}
+  .service-card p{font-size:.84rem;color:var(--gray-400);line-height:1.7}
+
+  /* DOCTORS */
+  .doctors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem;margin-top:3.5rem}
+  .doctor-card{text-align:center}
+  .doctor-img-wrap{position:relative;margin-bottom:1.2rem}
+  .doctor-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;filter:grayscale(20%)}
+  .doctor-badge{position:absolute;top:.8rem;right:.8rem;background:var(--white);padding:.3rem .7rem;border-radius:100px;font-size:.7rem;font-weight:600;color:var(--accent);border:1px solid var(--accent-light)}
+  .doctor-card h4{font-size:1rem;font-weight:700;margin-bottom:.25rem}
+  .doctor-card span{font-size:.82rem;color:var(--accent)}
+  .doctor-card p{font-size:.8rem;color:var(--gray-400);margin-top:.4rem}
+
+  /* STATS */
+  .stats{background:var(--black);color:var(--white);text-align:center}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+  .stat-item strong{font-family:var(--font-display);font-size:3rem;color:var(--accent);display:block;line-height:1}
+  .stat-item span{font-size:.8rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-top:.4rem;display:block}
+
+  /* PROCESS */
+  .process-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem;margin-top:3.5rem;position:relative}
+  .process-step{position:relative;padding:2rem;background:var(--gray-50);border-radius:12px}
+  .step-num{font-family:var(--font-display);font-size:3.5rem;color:var(--gray-200);position:absolute;top:.5rem;right:1rem;line-height:1;font-weight:400}
+  .step-icon{font-size:1.4rem;margin-bottom:1rem}
+  .process-step h4{font-size:.95rem;font-weight:700;margin-bottom:.5rem;position:relative}
+  .process-step p{font-size:.82rem;color:var(--gray-400);line-height:1.7;position:relative}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--accent-light)}
+  .testimonials-header{text-align:center;max-width:500px;margin:0 auto 3.5rem}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+  .testimonial-card{background:var(--white);padding:2rem;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+  .stars{color:var(--accent);font-size:.9rem;margin-bottom:1rem;letter-spacing:.1em}
+  .testimonial-card blockquote{font-size:.9rem;color:var(--gray-600);line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+  .testimonial-author{display:flex;align-items:center;gap:.8rem}
+  .author-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .author-info strong{font-size:.85rem;font-weight:700;display:block}
+  .author-info span{font-size:.75rem;color:var(--gray-400)}
+
+  /* APPOINTMENT */
+  .appointment{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .appt-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+  .appt-form{display:flex;flex-direction:column;gap:1rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .field{display:flex;flex-direction:column;gap:.4rem}
+  .field label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)}
+  .field input,.field select{padding:.8rem 1rem;border:1.5px solid var(--gray-200);border-radius:6px;font-family:var(--font-body);font-size:.9rem;color:var(--black);outline:none;transition:border-color .2s;background:var(--white)}
+  .field input:focus,.field select:focus{border-color:var(--accent)}
+  .appt-form .btn-primary{cursor:pointer;border:none;font-family:var(--font-body);justify-content:center}
+
+  /* FOOTER */
+  footer{background:var(--black);color:rgba(255,255,255,.5);padding:3.5rem 5%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem}
+  .footer-brand .logo-name{color:var(--white);font-size:1.2rem}
+  .footer-brand p{font-size:.82rem;margin-top:.8rem;line-height:1.7}
+  footer h5{color:var(--white);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+  footer ul a{font-size:.83rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+  footer ul a:hover{color:var(--accent)}
+  .footer-bottom{background:var(--black);border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:1.2rem 5%;font-size:.75rem;color:rgba(255,255,255,.3)}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;padding-right:5%}
+    .hero-image{min-height:350px;border-radius:16px;overflow:hidden}
+    .hero-card{left:1rem;bottom:1rem}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .appointment{grid-template-columns:1fr}
+    footer{grid-template-columns:1fr}
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+  }
+  .mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--gray-200);padding:1.5rem 5%;flex-direction:column;gap:1.2rem;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{font-size:.95rem;font-weight:500;color:var(--gray-600);text-decoration:none;transition:color .2s}
+  .mobile-menu a:hover{color:var(--accent)}
+  .back-home{font-size:.78rem;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--accent);padding:.35rem .8rem;border-radius:6px;transition:all .2s}
+  .back-home:hover{background:var(--accent);color:var(--white)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2L12 12M12 12L12 22M12 12L7 7M12 12L17 7" stroke-linecap="round"/></svg>
+    </div>
+    <div class="logo-name">Vatiles <span>Clinic</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#appointment">Appointment</a></li>
+  </ul>
+  <a href="index.html" class="back-home">← Back to Adam.dev</a>
+  <a href="#appointment" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburgerBtn" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#doctors" onclick="toggleMenu()">Doctors</a>
+  <a href="#process" onclick="toggleMenu()">How It Works</a>
+  <a href="#appointment" onclick="toggleMenu()">Appointment</a>
+  <a href="index.html">← Back to Adam.dev</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding-bottom:0">
+  <div class="hero-text">
+    <div class="hero-tag">Accepting new patients</div>
+    <h1 class="hero-title">Modern Care,<br/><em>Genuine</em><br/>Compassion</h1>
+    <p class="hero-subtitle">Vatiles Clinic combines cutting-edge diagnostics with human-centered care. Because your health deserves both expertise and kindness.</p>
+    <div class="hero-actions">
+      <a href="#appointment" class="btn-primary">→ Book an Appointment</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt=""/>
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt=""/>
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""/>
+      </div>
+      <div class="trust-text"><strong>4,800+ patients</strong><span>trust Vatiles Clinic</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=900&q=80" alt="Doctor"/>
+    <div class="hero-card">
+      <div class="card-icon">✓</div>
+      <div class="card-text"><strong>Board Certified</strong><span>All specialists</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="services-header reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Comprehensive Medical Services</h2>
+    <p class="section-body">From routine check-ups to specialist care, Vatiles covers every stage of your health journey under one roof.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="service-icon">🩺</div><h4>General Medicine</h4><p>Preventive care, annual check-ups, and management of chronic conditions by experienced physicians.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🫀</div><h4>Cardiology</h4><p>Advanced cardiac diagnostics, ECG, echocardiography, and heart health management.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🧠</div><h4>Neurology</h4><p>Expert assessment and treatment of neurological conditions with the latest diagnostic tools.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🦴</div><h4>Orthopedics</h4><p>Bone, joint, and musculoskeletal care — from sports injuries to joint replacement consultations.</p></div>
+    <div class="service-card reveal"><div class="service-icon">👁️</div><h4>Ophthalmology</h4><p>Comprehensive eye care, laser correction consultations, and cataract evaluations.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🔬</div><h4>Lab & Diagnostics</h4><p>In-house laboratory with rapid results for blood work, imaging, and comprehensive panels.</p></div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="reveal">
+    <div class="section-tag">Our Team</div>
+    <h2 class="section-title">Meet the Specialists</h2>
+  </div>
+  <div class="doctors-grid">
+    <div class="doctor-card reveal">
+      <div class="doctor-img-wrap">
+        <img class="doctor-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80" alt="Dr. Sarah Vatile"/>
+        <span class="doctor-badge">Cardiologist</span>
+      </div>
+      <h4>Dr. Sarah Vatile</h4>
+      <span>Head of Cardiology</span>
+      <p>15 years · Harvard Medical School</p>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doctor-img-wrap">
+        <img class="doctor-img" src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=600&q=80" alt="Dr. James Okafor"/>
+        <span class="doctor-badge">Neurologist</span>
+      </div>
+      <h4>Dr. James Okafor</h4>
+      <span>Neurology Specialist</span>
+      <p>12 years · Johns Hopkins</p>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doctor-img-wrap">
+        <img class="doctor-img" src="https://images.unsplash.com/photo-1643297654416-05795d62e39c?w=600&q=80" alt="Dr. Lena Mercer"/>
+        <span class="doctor-badge">Orthopedics</span>
+      </div>
+      <h4>Dr. Lena Mercer</h4>
+      <span>Orthopedic Surgeon</span>
+      <p>10 years · Mayo Clinic</p>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doctor-img-wrap">
+        <img class="doctor-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Dr. Ali Mansour"/>
+        <span class="doctor-badge">General</span>
+      </div>
+      <h4>Dr. Ali Mansour</h4>
+      <span>General Physician</span>
+      <p>8 years · Paris Faculty of Medicine</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid reveal">
+    <div class="stat-item"><strong>4,800+</strong><span>Patients Served</span></div>
+    <div class="stat-item"><strong>98%</strong><span>Satisfaction Rate</span></div>
+    <div class="stat-item"><strong>12</strong><span>Specialists</span></div>
+    <div class="stat-item"><strong>24h</strong><span>Results Turnaround</span></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">Your Visit, Simplified</h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal"><span class="step-num">01</span><div class="step-icon">📅</div><h4>Book Online</h4><p>Choose your specialist, pick a date and time that works for you — in under 2 minutes.</p></div>
+    <div class="process-step reveal"><span class="step-num">02</span><div class="step-icon">📋</div><h4>Share Your History</h4><p>Complete a brief health form before your visit so your doctor is fully prepared.</p></div>
+    <div class="process-step reveal"><span class="step-num">03</span><div class="step-icon">🏥</div><h4>See Your Doctor</h4><p>Meet with your specialist in a calm, modern environment. No rush, no confusion.</p></div>
+    <div class="process-step reveal"><span class="step-num">04</span><div class="step-icon">💊</div><h4>Get Your Plan</h4><p>Walk away with a clear treatment plan, prescriptions, and follow-up schedule.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-tag">Patient Stories</div>
+    <h2 class="section-title">What Our Patients Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>The care I received at Vatiles was unlike anything I've experienced before. The doctors actually listen and explain everything clearly. I never felt like just a number.</blockquote>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt=""/>
+        <div class="author-info"><strong>Nadia K.</strong><span>Cardiology patient</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>Booked online in 2 minutes, was seen on time, and had my results the next morning. This is how healthcare should work. Highly recommend Dr. Okafor.</blockquote>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt=""/>
+        <div class="author-info"><strong>Marcus T.</strong><span>Neurology patient</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>After years of avoiding doctors, Vatiles made me feel comfortable and safe. The staff is warm, the clinic is spotless, and the follow-up is excellent.</blockquote>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""/>
+        <div class="author-info"><strong>Laila B.</strong><span>General Medicine patient</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment">
+  <div class="appointment reveal">
+    <div>
+      <div class="section-tag">Book a Visit</div>
+      <h2 class="section-title">Schedule Your Appointment</h2>
+      <p class="section-body" style="margin-bottom:2.5rem">Fill in the form and our team will confirm your appointment within 2 hours. Same-day slots are available.</p>
+      <img class="appt-img" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80" alt="Reception"/>
+    </div>
+    <div>
+      <div class="appt-form">
+        <div class="form-row">
+          <div class="field"><label>First Name</label><input type="text" placeholder="John"/></div>
+          <div class="field"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" placeholder="john@email.com"/></div>
+        <div class="field"><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000"/></div>
+        <div class="field"><label>Specialty</label>
+          <select><option value="">Select a specialty</option><option>General Medicine</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Ophthalmology</option></select>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Date</label><input type="date"/></div>
+          <div class="field"><label>Preferred Time</label>
+            <select><option>08:00 AM</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option></select>
+          </div>
+        </div>
+        <div class="field"><label>Notes (optional)</label><input type="text" placeholder="Describe your symptoms briefly..."/></div>
+        <button class="btn-primary">→ Confirm Appointment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="logo-name">Vatiles Clinic</div>
+    <p>Modern healthcare built around you. Board-certified specialists, cutting-edge tools, genuine compassion.</p>
+  </div>
+  <div>
+    <h5>Quick Links</h5>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#doctors">Our Doctors</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#appointment">Book Appointment</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Contact</h5>
+    <ul>
+      <li><a href="#">📍 24 Medical Ave, Casablanca</a></li>
+      <li><a href="#">📞 +212 5XX XXX XXX</a></li>
+      <li><a href="#">✉️ hello@vatiles.clinic</a></li>
+      <li><a href="#">🕐 Mon–Sat: 08:00 – 18:00</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Vatiles Clinic · All rights reserved</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileMenu');
+  const btn=document.getElementById('hamburgerBtn');
+  if(menu&&btn&&!menu.contains(e.target)&&!btn.contains(e.target)){
+    menu.classList.remove('open');
+  }
+});
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adam El Bahlouli — Web Developer & Designer</title>
+<meta name="description" content="Adam El Bahlouli — Freelance web developer and designer building fast, beautiful, and professional websites for small businesses at affordable prices."/>
+<meta name="author" content="Adam El Bahlouli"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --white:#FFFFFF;
+    --black:#0C0C0F;
+    --gray-50:#F8F8F9;
+    --gray-100:#F0F0F2;
+    --gray-200:#E2E2E6;
+    --gray-400:#9898A6;
+    --gray-600:#52525E;
+    --gray-700:#3F3F4A;
+    --accent:#2563EB;
+    --accent-light:#EFF6FF;
+    --accent-mid:#93C5FD;
+    --font-display:'Syne',sans-serif;
+    --font-body:'Inter',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--white);color:var(--black);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--gray-200)}
+  .nav-logo{font-family:var(--font-display);font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+  .nav-logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-size:.83rem;font-weight:500;color:var(--gray-600);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{background:var(--accent);color:var(--white);font-size:.82rem;font-weight:600;padding:.55rem 1.3rem;border-radius:6px;text-decoration:none;transition:background .2s}
+  .nav-cta:hover{background:#1D4ED8}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .hamburger span{width:22px;height:2px;background:var(--black);transition:.3s}
+  .mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--gray-200);padding:1.5rem 5%;flex-direction:column;gap:1.2rem;z-index:99}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{font-size:.95rem;font-weight:500;color:var(--gray-600);text-decoration:none}
+
+  /* HERO */
+  .hero{padding-top:68px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-left:5%;padding-right:5%;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center}
+  .hero-left{padding:4rem 0}
+  .hero-status{display:inline-flex;align-items:center;gap:.6rem;background:var(--accent-light);border:1px solid #BFDBFE;padding:.4rem 1rem;border-radius:100px;font-size:.75rem;font-weight:600;color:var(--accent);margin-bottom:2rem}
+  .status-dot{width:7px;height:7px;background:#22C55E;border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+  h1.hero-title{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5.5rem);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:1.8rem}
+  h1.hero-title .accent{color:var(--accent)}
+  h1.hero-title .muted{color:var(--gray-400)}
+  .hero-desc{font-size:1.08rem;color:var(--gray-600);line-height:1.8;max-width:500px;margin-bottom:2.5rem}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-main{background:var(--accent);color:var(--white);font-size:.88rem;font-weight:600;padding:.85rem 2rem;border-radius:6px;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+  .btn-main:hover{background:#1D4ED8;transform:translateY(-2px)}
+  .btn-outline{color:var(--black);font-size:.88rem;font-weight:600;padding:.85rem 2rem;border-radius:6px;text-decoration:none;border:1.5px solid var(--gray-200);transition:all .2s}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-photo-wrap{position:relative;flex-shrink:0}
+  .hero-photo{width:320px;height:400px;object-fit:cover;object-position:center top;border-radius:20px;display:block;box-shadow:0 32px 80px rgba(0,0,0,.12)}
+  .photo-accent{position:absolute;bottom:-20px;right:-20px;width:180px;height:180px;background:var(--accent-light);border-radius:16px;z-index:-1}
+  .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--gray-400);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+  .scroll-bar{width:1px;height:36px;background:linear-gradient(to bottom,var(--accent),transparent)}
+
+  /* SECTION */
+  section{padding:6rem 5%}
+  .sec-label{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+  .sec-title{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:1.2rem}
+
+  /* DEMOS */
+  .demos{background:var(--gray-50)}
+  .demos-header{text-align:center;margin-bottom:4rem}
+  .demos-header p{font-size:.97rem;color:var(--gray-600);line-height:1.7;max-width:480px;margin:0 auto}
+  .demos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .demo-card{background:var(--white);border-radius:16px;overflow:hidden;border:1.5px solid var(--gray-200);transition:all .3s;text-decoration:none;color:inherit;display:block}
+  .demo-card:hover{border-color:var(--accent);transform:translateY(-6px);box-shadow:0 20px 60px rgba(37,99,235,.1)}
+  .demo-thumb{position:relative;overflow:hidden}
+  .demo-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s;display:block}
+  .demo-card:hover .demo-thumb img{transform:scale(1.05)}
+  .demo-tag{position:absolute;top:.8rem;left:.8rem;background:rgba(0,0,0,.7);color:var(--white);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:100px;backdrop-filter:blur(8px)}
+  .demo-body{padding:1.6rem}
+  .demo-icon{font-size:1.5rem;margin-bottom:.8rem}
+  .demo-body h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;margin-bottom:.4rem}
+  .demo-body p{font-size:.83rem;color:var(--gray-400);line-height:1.6;margin-bottom:1.2rem}
+  .demo-link{font-size:.8rem;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:.4rem;letter-spacing:.02em}
+  .demo-link::after{content:'→';transition:transform .2s}
+  .demo-card:hover .demo-link::after{transform:translateX(4px)}
+
+  /* WHY ME */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .why-text .sec-title{margin-bottom:1.5rem}
+  .why-text p{font-size:.97rem;color:var(--gray-600);line-height:1.85;margin-bottom:1.5rem}
+  .why-features{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem}
+  .why-feature{display:flex;gap:1rem;align-items:flex-start}
+  .wf-icon{width:40px;height:40px;background:var(--accent-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .wf-text h5{font-size:.9rem;font-weight:700;margin-bottom:.25rem}
+  .wf-text p{font-size:.82rem;color:var(--gray-400);line-height:1.6}
+  .why-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .wstat{background:var(--gray-50);border-radius:12px;padding:1.8rem;border:1px solid var(--gray-200)}
+  .wstat strong{font-family:var(--font-display);font-size:2.5rem;font-weight:800;display:block;line-height:1;color:var(--accent)}
+  .wstat span{font-size:.78rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-top:.4rem;display:block}
+
+  /* PROCESS */
+  .process{background:var(--black)}
+  .process .sec-label{color:var(--accent-mid)}
+  .process .sec-title{color:var(--white)}
+  .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.5rem}
+  .pstep{padding:2rem;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.03);position:relative}
+  .pstep-num{font-family:var(--font-display);font-size:3.5rem;font-weight:800;color:rgba(255,255,255,.06);position:absolute;top:.5rem;right:1rem;line-height:1}
+  .pstep-icon{font-size:1.4rem;margin-bottom:1rem}
+  .pstep h4{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+  .pstep p{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.7}
+
+  /* CONTACT */
+  .contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+  .contact-left p{font-size:.97rem;color:var(--gray-600);line-height:1.8;margin-bottom:2rem}
+  .contact-photo-wrap{position:relative;margin-bottom:2.5rem}
+  .contact-photo{width:100%;max-width:380px;aspect-ratio:1/1;object-fit:cover;object-position:center top;border-radius:16px;display:block}
+  .contact-info-desc{font-size:.95rem;color:var(--gray-700);line-height:1.8;background:var(--accent-light);border-left:3px solid var(--accent);padding:1rem 1.2rem;border-radius:0 8px 8px 0;margin-bottom:2rem}
+  .social-buttons{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .social-btn{display:flex;align-items:center;gap:.75rem;padding:.85rem 1.2rem;border-radius:10px;text-decoration:none;font-size:.85rem;font-weight:600;transition:all .2s;border:1.5px solid var(--gray-200);color:var(--black)}
+  .social-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .social-btn.x{background:#000;color:#fff;border-color:#000}
+  .social-btn.x:hover{background:#1a1a1a}
+  .social-btn.li{background:#0A66C2;color:#fff;border-color:#0A66C2}
+  .social-btn.li:hover{background:#084E96}
+  .social-btn.wa{background:#25D366;color:#fff;border-color:#25D366}
+  .social-btn.wa:hover{background:#1DB954}
+  .social-btn.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF,#515BD4);color:#fff;border-color:transparent}
+  .social-btn.ig:hover{opacity:.9}
+  .social-icon{font-size:1.1rem;flex-shrink:0}
+  .contact-form-side{display:flex;flex-direction:column;gap:1rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .field{display:flex;flex-direction:column;gap:.4rem}
+  .field label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+  .field input,.field textarea,.field select{padding:.85rem 1rem;border:1.5px solid var(--gray-200);border-radius:8px;font-family:var(--font-body);font-size:.9rem;color:var(--black);outline:none;transition:border-color .2s;background:var(--white)}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+  .field textarea{height:130px;resize:none}
+  .btn-send{background:var(--accent);color:var(--white);font-size:.88rem;font-weight:600;padding:.9rem 2rem;border-radius:6px;border:none;cursor:pointer;transition:all .2s;font-family:var(--font-body);display:inline-flex;align-items:center;gap:.5rem}
+  .btn-send:hover{background:#1D4ED8;transform:translateY(-2px)}
+
+  /* FOOTER */
+  footer{background:var(--black);padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;border-top:1px solid rgba(255,255,255,.06)}
+  .footer-logo{font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--white)}
+  .footer-logo span{color:var(--accent)}
+  footer p{font-size:.78rem;color:rgba(255,255,255,.35)}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-photo-wrap{display:none}
+    .demos-grid{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr}
+    .process-steps{grid-template-columns:1fr 1fr}
+    .contact-wrapper{grid-template-columns:1fr}
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+    footer{flex-direction:column;text-align:center}
+    .social-buttons{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .process-steps{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Adam<span>.</span>dev</div>
+  <ul class="nav-links">
+    <li><a href="#demos">Demos</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me →</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#demos" onclick="toggleMenu()">Demos</a>
+  <a href="#why" onclick="toggleMenu()">About</a>
+  <a href="#process" onclick="toggleMenu()">Process</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-status"><span class="status-dot"></span>Available for projects</div>
+      <h1 class="hero-title">
+        I build<br/>
+        <span class="accent">modern</span><br/>
+        <span class="muted">websites.</span>
+      </h1>
+      <p class="hero-desc">Hi, I'm <strong>Adam El Bahlouli</strong> — a web developer and designer who builds fast, beautiful, and professional websites for small businesses and entrepreneurs. At prices that actually make sense.</p>
+      <div class="hero-btns">
+        <a href="#demos" class="btn-main">See My Work →</a>
+        <a href="#contact" class="btn-outline">Let's Talk</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="https://i.postimg.cc/HxtqqX4s/dkc81.jpg" alt="Adam El Bahlouli" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80'"/>
+      <div class="photo-accent"></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section id="demos" class="demos">
+  <div class="demos-header reveal">
+    <div class="sec-label" style="display:block">Template Demos</div>
+    <h2 class="sec-title">My Website Demos</h2>
+    <p>Real, working websites built for different industries. Click any demo to see it live — this is the quality you can expect for your business.</p>
+  </div>
+  <div class="demos-grid reveal">
+    <a href="restaurant.html" class="demo-card" target="_blank">
+      <div class="demo-thumb">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant"/>
+        <span class="demo-tag">Live Demo</span>
+      </div>
+      <div class="demo-body">
+        <div class="demo-icon">🍽️</div>
+        <h3>Restaurant Landing Page</h3>
+        <p>A full restaurant website with menu, gallery, reservation form, and a refined dark aesthetic. Perfect for restaurants, cafés, and food businesses.</p>
+        <span class="demo-link">View Demo</span>
+      </div>
+    </a>
+    <a href="clinic.html" class="demo-card" target="_blank">
+      <div class="demo-thumb">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80" alt="Clinic"/>
+        <span class="demo-tag">Live Demo</span>
+      </div>
+      <div class="demo-body">
+        <div class="demo-icon">🏥</div>
+        <h3>Medical Clinic Website</h3>
+        <p>A professional clinic website with services, doctor profiles, appointment booking, and trust-building sections. For clinics, doctors, and health businesses.</p>
+        <span class="demo-link">View Demo</span>
+      </div>
+    </a>
+    <a href="portfolio.html" class="demo-card" target="_blank">
+      <div class="demo-thumb">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80" alt="Portfolio"/>
+        <span class="demo-tag">Live Demo</span>
+      </div>
+      <div class="demo-body">
+        <div class="demo-icon">💼</div>
+        <h3>Freelancer Portfolio</h3>
+        <p>A sleek personal portfolio with project showcase, pricing, testimonials, and contact form. Ideal for developers, designers, and creative freelancers.</p>
+        <span class="demo-link">View Demo</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="why-grid reveal">
+    <div class="why-text">
+      <div class="sec-label">Why Work With Me</div>
+      <h2 class="sec-title">Modern Websites<br/>Without the Agency Price</h2>
+      <p>Most businesses don't need a $10,000 agency — they need a skilled developer who understands what a small business actually needs: a site that looks great, loads fast, and converts visitors into customers.</p>
+      <p>That's exactly what I build. Every project is crafted with attention to detail, clear communication, and a genuine interest in your success.</p>
+      <div class="why-features">
+        <div class="why-feature"><div class="wf-icon">⚡</div><div class="wf-text"><h5>Fast Delivery</h5><p>Most projects delivered in 7–14 days, without sacrificing quality.</p></div></div>
+        <div class="why-feature"><div class="wf-icon">📱</div><div class="wf-text"><h5>Mobile-First</h5><p>Every site looks perfect on phones, tablets, and desktops.</p></div></div>
+        <div class="why-feature"><div class="wf-icon">🎯</div><div class="wf-text"><h5>Built to Convert</h5><p>Design choices that guide visitors toward taking action.</p></div></div>
+      </div>
+    </div>
+    <div class="why-stats">
+      <div class="wstat reveal"><strong>30+</strong><span>Projects Completed</span></div>
+      <div class="wstat reveal"><strong>100%</strong><span>Client Satisfaction</span></div>
+      <div class="wstat reveal"><strong>3+</strong><span>Years Experience</span></div>
+      <div class="wstat reveal"><strong>7d</strong><span>Avg. Delivery Time</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="reveal">
+    <div class="sec-label">How It Works</div>
+    <h2 class="sec-title">Simple, Clear Process</h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="pstep"><span class="pstep-num">01</span><div class="pstep-icon">💬</div><h4>We Talk</h4><p>Tell me about your business, your goals, and what you need. No forms — just a real conversation.</p></div>
+    <div class="pstep"><span class="pstep-num">02</span><div class="pstep-icon">🎨</div><h4>I Design</h4><p>I create a design tailored to your brand and audience. You review, we refine until it's perfect.</p></div>
+    <div class="pstep"><span class="pstep-num">03</span><div class="pstep-icon">💻</div><h4>I Build</h4><p>Clean, fast, mobile-ready code. You're updated at every step — no surprises.</p></div>
+    <div class="pstep"><span class="pstep-num">04</span><div class="pstep-icon">🚀</div><h4>We Launch</h4><p>Your site goes live. I handle deployment, setup, and make sure everything runs perfectly.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper reveal">
+    <div class="contact-left">
+      <div class="sec-label">Get In Touch</div>
+      <h2 class="sec-title">Let's Build<br/>Your Website</h2>
+      <div class="contact-photo-wrap">
+        <img class="contact-photo" src="https://i.postimg.cc/HxtqqX4s/dkc81.jpg" alt="Adam El Bahlouli" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80'"/>
+      </div>
+      <div class="contact-info-desc">
+        Hello, I'm a programmer and I design modern websites for companies and small businesses. I create professional, attractive, and contemporary websites at very reasonable prices. Anyone interested can contact me.
+      </div>
+      <div class="social-buttons">
+        <a href="https://x.com/EL_Bahlouli77" target="_blank" class="social-btn x">
+          <span class="social-icon">𝕏</span>
+          <span>Follow on X</span>
+        </a>
+        <a href="https://www.linkedin.com/in/adam-el-bahlouli-4b8435385?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-btn li">
+          <span class="social-icon">in</span>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://wa.me/212625164763" target="_blank" class="social-btn wa">
+          <span class="social-icon">💬</span>
+          <span>WhatsApp Me</span>
+        </a>
+        <a href="https://www.instagram.com/adam.op6398?igsh=MXYxcXo4eTh5cGc5bw==" target="_blank" class="social-btn ig">
+          <span class="social-icon">📸</span>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:.95rem;color:var(--gray-600);line-height:1.8;margin-bottom:2rem">Have a project in mind? Fill in the form and I'll get back to you within 24 hours.</p>
+      <div class="contact-form-side">
+        <div class="form-row">
+          <div class="field"><label>Name</label><input type="text" placeholder="Your full name"/></div>
+          <div class="field"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+        </div>
+        <div class="field"><label>Business Type</label>
+          <select><option>Select your industry</option><option>Restaurant / Café</option><option>Medical / Health</option><option>Freelance / Portfolio</option><option>E-commerce</option><option>Other</option></select>
+        </div>
+        <div class="field"><label>Budget</label>
+          <select><option>Select your budget</option><option>Under $300</option><option>$300 – $600</option><option>$600 – $1,000</option><option>$1,000+</option></select>
+        </div>
+        <div class="field"><label>Tell me about your project</label>
+          <textarea placeholder="What does your business do? What do you need?"></textarea>
+        </div>
+        <button class="btn-send">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Adam<span>.</span>dev</div>
+  <p>© 2025 Adam El Bahlouli · All rights reserved</p>
+  <p style="color:rgba(255,255,255,.25);font-size:.75rem">Built with care — by me, for you.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Close mobile menu on outside click
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileMenu');
+  const hamburger=document.querySelector('.hamburger');
+  if(!menu.contains(e.target)&&!hamburger.contains(e.target)){
+    menu.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
